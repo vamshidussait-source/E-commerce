@@ -1,23 +1,29 @@
+import Link from "next/link";
+
 export default function TrustBar() {
   return (
-    <section className="mt-10 overflow-hidden rounded-4xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 px-4 py-6 shadow-2xl sm:px-6">
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-zinc-200 sm:flex-row sm:items-center sm:justify-center sm:gap-10">
-        <div className="flex items-center justify-center gap-3 rounded-3xl border border-white/10 bg-white/5 px-4 py-3">
-          <span className="text-amber-300">Free Shipping</span>
-          <span className="text-zinc-500">•</span>
-          <span>7-Day Returns</span>
+    <section className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+      <Link
+        href="/products"
+        className="group flex items-center justify-between overflow-hidden rounded-sm border border-[#eee] bg-gradient-to-r from-[#004c8c] via-[#1565c0] to-[#004c8c] px-6 py-4 text-white transition hover:shadow-md"
+      >
+        <div className="flex items-center gap-4">
+          <div className="rounded bg-white px-3 py-1.5 text-xs font-black text-[#004c8c]">
+            HDFC BANK
+          </div>
+          <div>
+            <p className="text-lg font-black tracking-tight sm:text-xl">
+              10% INSTANT DISCOUNT*
+            </p>
+            <p className="text-xs text-white/80 sm:text-sm">
+              WITH HDFC BANK EASYEMI ON CREDIT CARD
+            </p>
+          </div>
         </div>
-        <div className="flex items-center justify-center gap-3 rounded-3xl border border-white/10 bg-white/5 px-4 py-3">
-          <span className="text-amber-300">Secure Checkout</span>
-          <span className="text-zinc-500">•</span>
-          <span>Easy payment options</span>
-        </div>
-        <div className="flex items-center justify-center gap-3 rounded-3xl border border-white/10 bg-white/5 px-4 py-3">
-          <span className="text-amber-300">Style Guarantee</span>
-          <span className="text-zinc-500">•</span>
-          <span>Wardrobe-ready pieces</span>
-        </div>
-      </div>
+        <span className="hidden text-xs font-semibold uppercase tracking-wider text-white/90 group-hover:text-white sm:block">
+          Click for more details →
+        </span>
+      </Link>
     </section>
   );
 }

@@ -6,7 +6,6 @@ import Link from "next/link";
 import type { Product } from "@/types/product";
 import { formatPrice, getDiscountedPrice } from "@/utils/currency";
 import { cn } from "@/utils/cn";
-import RatingStars from "./RatingStars";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { addToCart } from "@/store/slices/cartSlice";
 import {
@@ -44,44 +43,47 @@ function ProductCard({ product, className }: ProductCardProps) {
     [dispatch, product],
   );
 
+  const brandName = product.category
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-200/50 bg-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-amber-200 dark:border-zinc-800/50 dark:bg-zinc-900 dark:hover:border-amber-600",
+        "group relative flex flex-col bg-white",
         className,
       )}
     >
       <Link
         href={`/products/${product.id}`}
-        className="relative aspect-square overflow-hidden bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-900"
+        className="relative aspect-[3/4] overflow-hidden bg-[#f5f5f5]"
       >
         <Image
           src={product.thumbnail}
           alt={product.title}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition duration-500 group-hover:scale-125"
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 220px"
+          className="object-cover transition duration-500 group-hover:scale-105"
           loading="lazy"
         />
 
-        {/* Top left badge */}
         {product.discountPercentage > 0 && (
-          <div className="absolute left-3 top-3 rounded-full bg-gradient-to-r from-red-500 to-red-600 px-3 py-1 text-xs font-bold text-white shadow-lg">
-            🔥 {Math.round(product.discountPercentage)}% OFF
+          <div className="absolute left-0 top-3 bg-[#008526] px-2 py-0.5 text-[10px] font-bold text-white">
+            {Math.round(product.discountPercentage)}% OFF
           </div>
         )}
 
-        {/* Wishlist button */}
         <button
           type="button"
           onClick={handleToggleWishlist}
-          className="absolute right-3 top-3 rounded-full bg-white/95 backdrop-blur-sm p-2 shadow-lg transition hover:bg-white hover:scale-110 dark:bg-zinc-900/95 hover:shadow-2xl"
+          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 shadow-sm transition hover:bg-white"
           aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
         >
           <svg
             className={cn(
-              "h-6 w-6 transition duration-300",
-              isInWishlist ? "fill-red-500 text-red-500" : "text-zinc-400",
+              "h-4 w-4",
+              isInWishlist ? "fill-[#496379] text-[#496379]" : "text-[#999]",
             )}
             fill={isInWishlist ? "currentColor" : "none"}
             stroke="currentColor"
@@ -90,60 +92,46 @@ function ProductCard({ product, className }: ProductCardProps) {
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
-              strokeWidth={2}
+              strokeWidth={1.5}
               d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
             />
           </svg>
         </button>
-
-        {/* Gradient overlay on hover */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300" />
       </Link>
 
-      <div className="flex flex-1 flex-col p-5">
-        <Link href={`/products/${product.id}`} className="group/link">
-          <h3 className="line-clamp-2 text-base font-bold text-zinc-950 group-hover/link:text-amber-600 transition dark:text-zinc-100 dark:group-hover/link:text-amber-400">
+      <div className="flex flex-1 flex-col pt-3">
+        <Link href={`/products/${product.id}`}>
+          <p className="text-[11px] font-bold uppercase tracking-wide text-[#666]">
+            {brandName}
+          </p>
+          <h3 className="mt-1 line-clamp-2 text-xs font-medium leading-snug text-[#1a1a1a] group-hover:text-[#496379]">
             {product.title}
           </h3>
         </Link>
 
-        {/* Category */}
-        <div className="mt-2">
-          <span className="inline-block rounded-full bg-gradient-to-r from-amber-100 to-orange-100 px-3 py-1 text-xs font-semibold text-amber-700 dark:from-amber-900/30 dark:to-orange-900/30 dark:text-amber-300 uppercase tracking-wider">
-            {product.category}
-          </span>
-        </div>
-
-        {/* Rating */}
-        <div className="mt-3">
-          <RatingStars rating={product.rating} size="sm" />
-          <span className="ml-2 text-xs text-zinc-500 dark:text-zinc-400">
-            ({Math.round(product.rating * 100) / 100}★)
-          </span>
-        </div>
-
-        {/* Pricing section */}
-        <div className="mt-auto flex flex-col gap-3 pt-5">
-          <div className="flex items-baseline gap-2">
-            <p className="text-2xl font-black bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
-              {formatPrice(discountedPrice)}
-            </p>
-            {product.discountPercentage > 0 && (
-              <span className="text-sm text-zinc-500 line-through dark:text-zinc-400">
+        <div className="mt-2 flex items-baseline gap-2">
+          <p className="text-sm font-bold text-[#1a1a1a]">
+            {formatPrice(discountedPrice)}
+          </p>
+          {product.discountPercentage > 0 && (
+            <>
+              <span className="text-xs text-[#999] line-through">
                 {formatPrice(product.price)}
               </span>
-            )}
-          </div>
-
-          {/* Add to cart button */}
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            className="w-full rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-3 text-sm font-bold text-white transition duration-300 hover:shadow-lg hover:shadow-amber-400 active:scale-95 dark:hover:shadow-orange-600 flex items-center justify-center gap-2"
-          >
-            <span>🛒</span> Add to Bag
-          </button>
+              <span className="text-[10px] font-semibold text-[#008526]">
+                ({Math.round(product.discountPercentage)}% off)
+              </span>
+            </>
+          )}
         </div>
+
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          className="mt-3 w-full rounded-full border border-[#1a1a1a] py-2 text-[11px] font-bold uppercase tracking-wider text-[#1a1a1a] opacity-0 transition group-hover:opacity-100 hover:bg-[#1a1a1a] hover:text-white"
+        >
+          Add to Bag
+        </button>
       </div>
     </article>
   );

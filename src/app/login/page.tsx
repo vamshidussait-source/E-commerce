@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/store/hooks";
 import { login } from "@/store/slices/userSlice";
@@ -31,18 +32,18 @@ export default function LoginPage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="rounded-4xl border border-zinc-200 bg-white p-10 shadow-xl dark:border-zinc-800 dark:bg-zinc-950">
-        <h1 className="text-3xl font-semibold text-zinc-900 dark:text-zinc-100">
-          Login
+    <div className="mx-auto max-w-md px-4 py-16 sm:px-6 lg:px-8">
+      <div className="border border-[#eee] bg-white p-8">
+        <h1 className="text-2xl font-black uppercase tracking-wide text-[#496379]">
+          Sign In
         </h1>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-          Enter your email and password to continue shopping.
+        <p className="mt-2 text-sm text-[#666]">
+          Welcome back! Sign in to access your account and orders.
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-10 space-y-6">
+        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
           <label className="block">
-            <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#666]">
               Email
             </span>
             <input
@@ -50,12 +51,12 @@ export default function LoginPage() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               required
-              className="mt-2 w-full rounded-3xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-900 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+              className="mt-2 w-full border border-[#ddd] px-4 py-3 text-sm text-[#1a1a1a] outline-none focus:border-[#496379]"
             />
           </label>
 
           <label className="block">
-            <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#666]">
               Password
             </span>
             <input
@@ -63,17 +64,27 @@ export default function LoginPage() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               required
-              className="mt-2 w-full rounded-3xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-900 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+              className="mt-2 w-full border border-[#ddd] px-4 py-3 text-sm text-[#1a1a1a] outline-none focus:border-[#496379]"
             />
           </label>
 
           <button
             type="submit"
-            className="w-full rounded-3xl bg-zinc-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 dark:bg-amber-400 dark:text-zinc-950 dark:hover:bg-amber-300"
+            className="w-full rounded-full bg-[#1a1a1a] py-3.5 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-[#333]"
           >
-            Login
+            Sign In
           </button>
         </form>
+
+        <p className="mt-6 text-center text-sm text-[#666]">
+          New to WeShop?{" "}
+          <Link
+            href="/signup"
+            className="font-bold text-[#496379] hover:underline"
+          >
+            Join WeShop
+          </Link>
+        </p>
       </div>
     </div>
   );

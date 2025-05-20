@@ -16,10 +16,8 @@ export default function LogoutPage() {
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-3xl items-center justify-center px-4 py-16 text-center">
-      <div className="rounded-3xl border border-zinc-200 bg-white p-10 shadow-xl dark:border-zinc-800 dark:bg-zinc-950">
-        <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">
-          Signing you out...
-        </p>
+      <div className="rounded-3xl border border-slate-200 bg-white p-10 shadow-xl">
+        <p className="text-lg font-medium text-slate-950">Signing you out...</p>
       </div>
     </div>
   );

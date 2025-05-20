@@ -10,9 +10,9 @@ import { getFeaturedProducts } from "@/services/products";
 import { getCategories } from "@/services/categories";
 
 export const metadata: Metadata = {
-  title: "ShopVerse — Discover Products You'll Love",
+  title: "Online Shopping Sale — 50-90% OFF | WeShop",
   description:
-    "Shop a premium fashion collection with fast shipping and easy returns.",
+    "Shop the latest fashion trends. Discover clothing, footwear, beauty & more at unbeatable prices.",
 };
 
 export default async function HomePage() {
@@ -21,12 +21,12 @@ export default async function HomePage() {
     getCategories(),
   ]);
 
-  const heroCategories = categories.slice(0, 4);
-  const trendingProducts = featuredProducts.slice(0, 5);
-  const featuredCollectionProducts = featuredProducts.slice(5, 9);
+  const heroCategories = categories.slice(0, 6);
+  const trendingProducts = featuredProducts.slice(0, 8);
+  const featuredCollectionProducts = featuredProducts.slice(0, 4);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 bg-white">
       <HeroSection />
       <TrustBar />
       <CategoriesSection categories={heroCategories} />

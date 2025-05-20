@@ -17,10 +17,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "ShopVerse — Modern eCommerce",
-    template: "%s | ShopVerse",
+    default: "WeShop — Online Fashion Shopping",
+    template: "%s | WeShop",
   },
-  description: "A production-quality eCommerce experience built with Next.js and DummyJSON.",
+  description:
+    "Shop the latest fashion trends. Discover clothing, footwear, beauty & more at great prices.",
 };
 
 export default function RootLayout({
@@ -33,7 +34,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <body className="flex min-h-full flex-col bg-white text-[#1a1a1a] selection:bg-[#496379]/20 selection:text-[#1a1a1a]">
         <StoreProvider>
           <Navbar />
           <main className="flex-1">{children}</main>

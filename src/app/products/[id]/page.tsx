@@ -17,15 +17,17 @@ export async function generateMetadata({
   try {
     const product = await getProductById(Number(id));
     return {
-      title: `${product.title} — ShopVerse`,
+      title: `${product.title} | WeShop`,
       description: product.description.slice(0, 160),
     };
   } catch {
-    return { title: "Product Not Found — ShopVerse" };
+    return { title: "Product Not Found | WeShop" };
   }
 }
 
-export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
+export default async function ProductDetailPage({
+  params,
+}: ProductDetailPageProps) {
   const { id } = await params;
   const productId = Number(id);
 
@@ -47,57 +49,75 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
         <div className="space-y-6">
           <div>
-            <p className="text-sm font-medium capitalize text-amber-600 dark:text-amber-400">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#496379]">
               {formatCategoryLabel(product.category)}
             </p>
-            <h1 className="mt-2 text-3xl font-bold text-zinc-900 dark:text-zinc-100">
+            <h1 className="mt-2 text-2xl font-bold text-[#1a1a1a] sm:text-3xl">
               {product.title}
             </h1>
-            <p className="mt-1 text-sm text-zinc-500">Brand: {product.brand}</p>
+            <p className="mt-1 text-sm text-[#666]">{product.brand}</p>
           </div>
 
           <RatingStars rating={product.rating} size="md" />
 
           <ProductActions product={product} />
 
-          <div className="space-y-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
-            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-              Description
+          <div className="space-y-4 border-t border-[#eee] pt-6">
+            <h2 className="text-sm font-black uppercase tracking-wider text-[#1a1a1a]">
+              Product Details
             </h2>
-            <p className="leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <p className="leading-relaxed text-sm text-[#666]">
               {product.description}
             </p>
           </div>
 
-          <dl className="grid grid-cols-2 gap-4 rounded-xl bg-zinc-50 p-4 dark:bg-zinc-900/50">
+          <dl className="grid grid-cols-2 gap-4 border border-[#eee] bg-[#fafafa] p-4">
             <div>
-              <dt className="text-xs font-medium uppercase text-zinc-500">Category</dt>
+              <dt className="text-xs font-medium uppercase text-zinc-500">
+                Category
+              </dt>
               <dd className="mt-1 capitalize text-zinc-900 dark:text-zinc-100">
                 {formatCategoryLabel(product.category)}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase text-zinc-500">Brand</dt>
-              <dd className="mt-1 text-zinc-900 dark:text-zinc-100">{product.brand}</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-medium uppercase text-zinc-500">Stock</dt>
+              <dt className="text-xs font-medium uppercase text-zinc-500">
+                Brand
+              </dt>
               <dd className="mt-1 text-zinc-900 dark:text-zinc-100">
-                {product.stock > 0 ? `${product.stock} available` : "Out of stock"}
+                {product.brand}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase text-zinc-500">Rating</dt>
+              <dt className="text-xs font-medium uppercase text-zinc-500">
+                Stock
+              </dt>
+              <dd className="mt-1 text-zinc-900 dark:text-zinc-100">
+                {product.stock > 0
+                  ? `${product.stock} available`
+                  : "Out of stock"}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-medium uppercase text-zinc-500">
+                Rating
+              </dt>
               <dd className="mt-1 text-zinc-900 dark:text-zinc-100">
                 {product.rating} / 5
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase text-zinc-500">SKU</dt>
-              <dd className="mt-1 text-zinc-900 dark:text-zinc-100">{product.sku}</dd>
+              <dt className="text-xs font-medium uppercase text-zinc-500">
+                SKU
+              </dt>
+              <dd className="mt-1 text-zinc-900 dark:text-zinc-100">
+                {product.sku}
+              </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase text-zinc-500">Availability</dt>
+              <dt className="text-xs font-medium uppercase text-zinc-500">
+                Availability
+              </dt>
               <dd className="mt-1 text-zinc-900 dark:text-zinc-100">
                 {product.availabilityStatus}
               </dd>

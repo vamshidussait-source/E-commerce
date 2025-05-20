@@ -1,46 +1,52 @@
 const testimonials = [
   {
     quote:
-      "A refined edit with pieces that feel effortlessly luxe. My favorite purchase this season.",
-    name: "Olivia Stone",
-    role: "Style Director",
+      "Amazing quality and fast delivery. The sale prices are unbeatable!",
+    name: "Priya S.",
+    role: "Verified Buyer",
   },
   {
     quote:
-      "The fabric, fit, and delivery were all exceptional. The whole experience felt premium.",
-    name: "Mia Chen",
-    role: "Creative Lead",
+      "Love the curated collections. Every order feels like a premium experience.",
+    name: "Rahul M.",
+    role: "Verified Buyer",
   },
   {
     quote:
-      "The collection is so polished and easy to wear. Every piece feels like it was curated just for me.",
-    name: "Noah James",
-    role: "Fashion Editor",
+      "Easy returns and great customer support. My go-to fashion destination.",
+    name: "Ananya K.",
+    role: "Verified Buyer",
   },
 ];
 
 export default function TestimonialsSection() {
   return (
-    <section className="py-16">
+    <section className="border-t border-[#eee] py-12">
       <div className="mb-8 text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.35em] text-amber-500">
-          What customers are saying
-        </p>
-        <h2 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl">
-          A premium experience, every time.
+        <h2 className="text-xl font-black uppercase tracking-wide text-[#1a1a1a] sm:text-2xl">
+          What Our Customers Say
         </h2>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-3">
         {testimonials.map((item) => (
           <article
             key={item.name}
-            className="rounded-4xl border border-zinc-200/70 bg-white p-7 shadow-xl shadow-zinc-900/5"
+            className="border border-[#eee] bg-white p-6"
           >
-            <p className="text-sm leading-7 text-zinc-700">“{item.quote}”</p>
-            <div className="mt-6">
-              <p className="font-semibold text-zinc-950">{item.name}</p>
-              <p className="mt-1 text-sm text-zinc-500">{item.role}</p>
+            <div className="mb-3 flex gap-0.5 text-[#496379]">
+              {"★★★★★".split("").map((star, i) => (
+                <span key={i} className="text-sm">
+                  {star}
+                </span>
+              ))}
+            </div>
+            <p className="text-sm leading-relaxed text-[#666]">
+              &ldquo;{item.quote}&rdquo;
+            </p>
+            <div className="mt-4 border-t border-[#eee] pt-4">
+              <p className="text-sm font-bold text-[#1a1a1a]">{item.name}</p>
+              <p className="text-xs text-[#999]">{item.role}</p>
             </div>
           </article>
         ))}

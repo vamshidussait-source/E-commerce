@@ -48,11 +48,15 @@ export default function ProductsPageClient({ categories }: ProductsPageClientPro
     totalPages,
   } = useProductsListing();
 
-  // Apply category from URL on mount
+  // Apply category and search from URL on mount
   useEffect(() => {
     const urlCategory = searchParams.get("category") ?? "";
+    const urlQuery = searchParams.get("q") ?? "";
     if (urlCategory) {
       dispatch(setCategory(urlCategory));
+    }
+    if (urlQuery) {
+      dispatch(setSearchQuery(urlQuery));
     }
   }, [dispatch, searchParams]);
 

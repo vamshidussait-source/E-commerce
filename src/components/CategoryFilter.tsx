@@ -23,10 +23,10 @@ function CategoryFilter({
         type="button"
         onClick={() => onChange("")}
         className={cn(
-          "rounded-full px-4 py-1.5 text-sm font-medium transition",
+          "rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-wide transition",
           selected === ""
-            ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-            : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+            ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
+            : "border-[#ddd] bg-white text-[#666] hover:border-[#1a1a1a] hover:text-[#1a1a1a]",
         )}
       >
         All
@@ -37,10 +37,10 @@ function CategoryFilter({
           type="button"
           onClick={() => onChange(category.slug)}
           className={cn(
-            "rounded-full px-4 py-1.5 text-sm font-medium transition",
+            "rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-wide transition",
             selected === category.slug
-              ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-              : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+              ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
+              : "border-[#ddd] bg-white text-[#666] hover:border-[#1a1a1a] hover:text-[#1a1a1a]",
           )}
         >
           {category.name}

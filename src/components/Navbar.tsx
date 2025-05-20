@@ -1,331 +1,334 @@
 "use client";
 
-import { useState, useCallback, memo } from "react";
+import { useState, useCallback, memo, FormEvent } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAppSelector } from "@/store/hooks";
 import { selectCartItemCount } from "@/store/slices/cartSlice";
 import { selectWishlistCount } from "@/store/slices/wishlistSlice";
 import { selectIsAuthenticated } from "@/store/slices/userSlice";
 import { cn } from "@/utils/cn";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
-  { href: "/cart", label: "Cart" },
-  { href: "/wishlist", label: "Wishlist" },
+const categoryLinks = [
+  { href: "/products?category=mens-shoes", label: "MEN" },
+  { href: "/products?category=womens-dresses", label: "WOMEN" },
+  { href: "/products?category=smartphones", label: "KIDS" },
+  { href: "/products?category=beauty", label: "BEAUTY" },
+  { href: "/products?category=home-decoration", label: "HOME & KITCHEN" },
 ];
 
 function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const cartCount = useAppSelector(selectCartItemCount);
   const wishlistCount = useAppSelector(selectWishlistCount);
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
+  const [searchQuery, setSearchQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const toggleMobile = useCallback(() => setMobileOpen((prev) => !prev), []);
+  const handleSearch = useCallback(
+    (e: FormEvent) => {
+      e.preventDefault();
+      const q = searchQuery.trim();
+      if (q) {
+        router.push(`/products?q=${encodeURIComponent(q)}`);
+      } else {
+        router.push("/products");
+      }
+      setMobileOpen(false);
+    },
+    [router, searchQuery],
+  );
+
   const closeMobile = useCallback(() => setMobileOpen(false), []);
 
-  const getBadge = (href: string) => {
-    if (href === "/cart" && cartCount > 0) return cartCount;
-    if (href === "/wishlist" && wishlistCount > 0) return wishlistCount;
-    return 0;
-  };
-
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-200/30 bg-gradient-to-r from-white to-zinc-50 backdrop-blur-xl shadow-sm dark:border-zinc-800/50 dark:from-zinc-950 dark:to-zinc-900/50 dark:shadow-lg">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="group relative flex items-center gap-2"
-          onClick={closeMobile}
-        >
-          <div className="bg-gradient-to-br from-amber-400 to-amber-600 p-2 rounded-lg shadow-lg">
+    <header className="sticky top-0 z-50 bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)]">
+      {/* Utility bar */}
+      <div className="hidden border-b border-[#eee] sm:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-end gap-6 px-4 py-2 text-[11px] font-medium tracking-wide text-[#666] sm:px-6 lg:px-8">
+          {isAuthenticated ? (
+            <Link href="/profile" className="hover:text-[#1a1a1a]">
+              Hi, Account
+            </Link>
+          ) : (
+            <Link href="/login" className="hover:text-[#1a1a1a]">
+              Sign In / Join WeShop
+            </Link>
+          )}
+          <Link href="/orders" className="hover:text-[#1a1a1a]">
+            Customer Care
+          </Link>
+          <Link
+            href="/products?category=fragrances"
+            className="rounded bg-[#1a1a1a] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-[#333]"
+          >
+            Visit WeShopLUXE
+          </Link>
+        </div>
+      </div>
+
+      {/* Logo row */}
+      <div className="border-b border-[#eee] py-4">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Link
+            href="/"
+            onClick={closeMobile}
+            className="mx-auto block w-fit text-center"
+          >
+            <span className="text-3xl font-black tracking-[0.15em] text-[#496379] sm:text-4xl">
+              WeShop
+            </span>
+            <span className="block text-xs font-bold uppercase tracking-widest text-[#666]">
+              Online Fashion Shopping
+            </span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Main nav row */}
+      <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-4 py-3">
+          {/* Mobile menu toggle */}
+          <button
+            type="button"
+            className="rounded p-1.5 text-[#1a1a1a] hover:bg-[#f5f5f5] lg:hidden"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+          >
             <svg
-              className="h-5 w-5 text-white"
-              fill="currentColor"
-              viewBox="0 0 20 20"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
-              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.821l.07.5h.6l.07-.5A1 1 0 0110.153 2H12a1 1 0 011 1v2H2V3z" />
-              <path
-                fillRule="evenodd"
-                d="M2 5h16v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.5 5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm9-1a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"
-              />
+              {mobileOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
             </svg>
-          </div>
-          <div>
-            <span className="text-lg font-bold bg-gradient-to-r from-zinc-900 to-zinc-700 bg-clip-text text-transparent dark:from-white dark:to-zinc-300">
-              Shop
-            </span>
-            <span className="text-lg font-bold text-amber-500 dark:text-amber-400">
-              Verse
-            </span>
-          </div>
-        </Link>
+          </button>
 
-        {/* Desktop nav */}
-        <ul className="hidden items-center gap-2 md:flex">
-          {navLinks.map(({ href, label }) => {
-            const badge = getBadge(href);
-            const isActive = pathname === href;
-
-            return (
-              <li key={href}>
+          {/* Category links — desktop */}
+          <ul className="hidden items-center gap-6 lg:flex">
+            {categoryLinks.map(({ href, label }) => (
+              <li key={label}>
                 <Link
                   href={href}
-                  className={cn(
-                    "relative group rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 flex items-center gap-2",
-                    isActive
-                      ? "bg-gradient-to-r from-amber-400 to-amber-500 text-white shadow-lg shadow-amber-200 dark:shadow-amber-900"
-                      : "text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/50",
-                  )}
+                  className="group flex items-center gap-1 text-[13px] font-bold tracking-wide text-[#1a1a1a] hover:text-[#496379]"
                 >
-                  {label === "Cart" && "🛒"}
-                  {label === "Wishlist" && "❤️"}
-                  {label === "Products" && "🏪"}
-                  {label === "Home" && "🏠"}
                   {label}
-                  {badge > 0 && (
-                    <span className="ml-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white animate-pulse">
-                      {badge > 99 ? "99+" : badge}
-                    </span>
-                  )}
+                  <svg
+                    className="h-3 w-3 opacity-50 transition group-hover:opacity-100"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
                 </Link>
               </li>
-            );
-          })}
-          {isAuthenticated ? (
-            <>
-              <li>
-                <Link
-                  href="/profile"
-                  className={cn(
-                    "relative group rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 flex items-center gap-2",
-                    pathname === "/profile"
-                      ? "bg-gradient-to-r from-amber-400 to-amber-500 text-white shadow-lg shadow-amber-200 dark:shadow-amber-900"
-                      : "text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/50",
-                  )}
-                >
-                  👤 Profile
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/orders"
-                  className={cn(
-                    "relative group rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 flex items-center gap-2",
-                    pathname === "/orders"
-                      ? "bg-gradient-to-r from-amber-400 to-amber-500 text-white shadow-lg shadow-amber-200 dark:shadow-amber-900"
-                      : "text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/50",
-                  )}
-                >
-                  📦 Orders
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/settings"
-                  className={cn(
-                    "relative group rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 flex items-center gap-2",
-                    pathname === "/settings"
-                      ? "bg-gradient-to-r from-amber-400 to-amber-500 text-white shadow-lg shadow-amber-200 dark:shadow-amber-900"
-                      : "text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/50",
-                  )}
-                >
-                  ⚙️ Settings
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/logout"
-                  className="relative group rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 text-zinc-700 hover:text-red-600 dark:text-zinc-300 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10 flex items-center gap-2"
-                >
-                  🚪 Logout
-                </Link>
-              </li>
-            </>
-          ) : (
-            <>
-              <li className="hidden sm:block h-6 border-r border-zinc-200 dark:border-zinc-700" />
-              <li>
-                <Link
-                  href="/login"
-                  className={cn(
-                    "relative group rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 flex items-center gap-2",
-                    pathname === "/login"
-                      ? "bg-gradient-to-r from-blue-400 to-blue-500 text-white shadow-lg shadow-blue-200 dark:shadow-blue-900"
-                      : "text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white hover:bg-blue-50 dark:hover:bg-blue-900/10",
-                  )}
-                >
-                  🔑 Login
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/signup"
-                  className="bg-gradient-to-r from-emerald-400 to-emerald-500 rounded-full px-4 py-2 text-sm font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-emerald-200 dark:shadow-emerald-900 flex items-center gap-2"
-                >
-                  ✨ Sign Up
-                </Link>
-              </li>
-            </>
-          )}
-        </ul>
+            ))}
+          </ul>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          className="rounded-lg p-2 text-zinc-700 hover:bg-zinc-100 md:hidden dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors duration-200"
-          onClick={toggleMobile}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? (
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+          {/* Search + icons */}
+          <div className="flex flex-1 items-center justify-end gap-3 sm:gap-4">
+            <form
+              onSubmit={handleSearch}
+              className="relative hidden sm:block sm:max-w-xs lg:max-w-sm flex-1 lg:flex-none"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search WeShop"
+                className="w-full rounded-full border border-[#ddd] bg-white py-2 pl-4 pr-10 text-sm text-[#1a1a1a] placeholder:text-[#999] focus:border-[#496379] focus:outline-none"
+                aria-label="Search WeShop"
               />
-            </svg>
-          ) : (
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+              <button
+                type="submit"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#666] hover:text-[#1a1a1a]"
+                aria-label="Search"
+              >
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
+                </svg>
+              </button>
+            </form>
+
+            <Link
+              href="/wishlist"
+              className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#ddd] text-[#1a1a1a] hover:border-[#496379] hover:text-[#496379]"
+              aria-label="Wishlist"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          )}
-        </button>
+              <svg
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                />
+              </svg>
+              {wishlistCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#496379] text-[10px] font-bold text-white">
+                  {wishlistCount > 9 ? "9+" : wishlistCount}
+                </span>
+              )}
+            </Link>
+
+            <Link
+              href="/cart"
+              className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#ddd] text-[#1a1a1a] hover:border-[#496379] hover:text-[#496379]"
+              aria-label="Cart"
+            >
+              <svg
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                />
+              </svg>
+              {cartCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#496379] text-[10px] font-bold text-white">
+                  {cartCount > 9 ? "9+" : cartCount}
+                </span>
+              )}
+            </Link>
+          </div>
+        </div>
       </nav>
 
-      {/* Mobile nav drawer */}
+      {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="border-t border-zinc-200/30 bg-gradient-to-b from-zinc-50 to-white px-4 py-4 md:hidden dark:border-zinc-800/50 dark:from-zinc-900 dark:to-zinc-950">
-          <ul className="flex flex-col gap-2">
-            {navLinks.map(({ href, label }) => {
-              const badge = getBadge(href);
-              const isActive = pathname === href;
+        <div className="border-t border-[#eee] bg-white px-4 py-4 lg:hidden">
+          <form onSubmit={handleSearch} className="relative mb-4">
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search WeShop"
+              className="w-full rounded-full border border-[#ddd] py-2.5 pl-4 pr-10 text-sm focus:border-[#496379] focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="absolute right-3 top-1/2 -translate-y-1/2"
+              aria-label="Search"
+            >
+              <svg
+                className="h-4 w-4 text-[#666]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </button>
+          </form>
 
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    onClick={closeMobile}
-                    className={cn(
-                      "flex items-center justify-between rounded-lg px-4 py-3 text-sm font-semibold transition-all duration-300",
-                      isActive
-                        ? "bg-gradient-to-r from-amber-400 to-amber-500 text-white shadow-md"
-                        : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/50",
-                    )}
-                  >
-                    <span className="flex items-center gap-2">{label}</span>
-                    {badge > 0 && (
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">
-                        {badge}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
+          <ul className="space-y-1">
+            {categoryLinks.map(({ href, label }) => (
+              <li key={label}>
+                <Link
+                  href={href}
+                  onClick={closeMobile}
+                  className="block rounded px-3 py-2.5 text-sm font-bold tracking-wide text-[#1a1a1a] hover:bg-[#f5f5f5]"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-4 border-t border-[#eee] pt-4 space-y-1">
             {isAuthenticated ? (
               <>
-                <li className="border-t border-zinc-200 dark:border-zinc-800 pt-2 mt-2" />
-                <li>
-                  <Link
-                    href="/profile"
-                    onClick={closeMobile}
-                    className={cn(
-                      "flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition-all duration-300",
-                      pathname === "/profile"
-                        ? "bg-gradient-to-r from-amber-400 to-amber-500 text-white"
-                        : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/50",
-                    )}
-                  >
-                    👤 Profile
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/orders"
-                    onClick={closeMobile}
-                    className={cn(
-                      "flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition-all duration-300",
-                      pathname === "/orders"
-                        ? "bg-gradient-to-r from-amber-400 to-amber-500 text-white"
-                        : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/50",
-                    )}
-                  >
-                    📦 Orders
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/settings"
-                    onClick={closeMobile}
-                    className={cn(
-                      "flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition-all duration-300",
-                      pathname === "/settings"
-                        ? "bg-gradient-to-r from-amber-400 to-amber-500 text-white"
-                        : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/50",
-                    )}
-                  >
-                    ⚙️ Settings
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/logout"
-                    onClick={closeMobile}
-                    className="flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition-all duration-300 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/10"
-                  >
-                    🚪 Logout
-                  </Link>
-                </li>
+                <Link
+                  href="/profile"
+                  onClick={closeMobile}
+                  className={cn(
+                    "block px-3 py-2 text-sm hover:bg-[#f5f5f5]",
+                    pathname === "/profile" && "font-semibold",
+                  )}
+                >
+                  My Account
+                </Link>
+                <Link
+                  href="/orders"
+                  onClick={closeMobile}
+                  className="block px-3 py-2 text-sm hover:bg-[#f5f5f5]"
+                >
+                  Orders
+                </Link>
+                <Link
+                  href="/logout"
+                  onClick={closeMobile}
+                  className="block px-3 py-2 text-sm text-red-600 hover:bg-red-50"
+                >
+                  Logout
+                </Link>
               </>
             ) : (
               <>
-                <li className="border-t border-zinc-200 dark:border-zinc-800 pt-2 mt-2" />
-                <li>
-                  <Link
-                    href="/login"
-                    onClick={closeMobile}
-                    className={cn(
-                      "flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition-all duration-300",
-                      pathname === "/login"
-                        ? "bg-gradient-to-r from-blue-400 to-blue-500 text-white"
-                        : "text-zinc-700 hover:bg-blue-50 dark:text-zinc-300 dark:hover:bg-blue-900/10",
-                    )}
-                  >
-                    🔑 Login
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/signup"
-                    onClick={closeMobile}
-                    className="flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-emerald-400 to-emerald-500 transition-all duration-300 hover:shadow-lg"
-                  >
-                    ✨ Sign Up
-                  </Link>
-                </li>
+                <Link
+                  href="/login"
+                  onClick={closeMobile}
+                  className="block px-3 py-2 text-sm hover:bg-[#f5f5f5]"
+                >
+                  Sign In / Join WeShop
+                </Link>
+                <Link
+                  href="/signup"
+                  onClick={closeMobile}
+                  className="block px-3 py-2 text-sm font-semibold hover:bg-[#f5f5f5]"
+                >
+                  Create Account
+                </Link>
               </>
             )}
-          </ul>
+          </div>
         </div>
       )}
     </header>
